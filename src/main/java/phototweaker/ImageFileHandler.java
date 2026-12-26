@@ -9,9 +9,14 @@ public class ImageFileHandler {
     public static BufferedImage load(String filepath) throws IOException {
         File file = new File(filepath);
 
-        if (!file.exists()) {
+        if (!file.isFile()) {
             throw new IOException("Image file not found: " + filepath);
         }
-        return ImageIO.read(file);
+
+        BufferedImage image = ImageIO.read(file);
+        if (image == null) {
+            throw new IOException("Unsupported or corrupted image format: " + filepath);
+        }
+        return image;
     }
 }
