@@ -1,9 +1,5 @@
 package phototweaker;
 
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.util.Scanner;
 
 public class Main {
@@ -14,3 +10,8 @@ public class Main {
 
 
 }
+// CREATE BRANCHES BEFORE MERGING NEW FEATURE WITH MAIN!
+//git status
+//git add .
+//git commit -m "message"
+//git push
