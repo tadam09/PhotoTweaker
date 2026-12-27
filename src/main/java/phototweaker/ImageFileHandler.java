@@ -19,4 +19,18 @@ public class ImageFileHandler {
         }
         return image;
     }
+
+    public static void save(BufferedImage image, String filepath) throws IOException {
+        if (image == null) {
+            throw new IOException("Cannot save a null image.");
+        }
+
+        String userHome = System.getProperty("user.home");
+        File desktopDir = new File(userHome, "Desktop");
+        File outputFile = new File(desktopDir, filepath);
+
+        if (!ImageIO.write(image, "png", outputFile)) {
+            throw new IOException("Failed to write image to: " + outputFile.getAbsolutePath());
+        }
+    }
 }
