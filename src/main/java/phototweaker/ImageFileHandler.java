@@ -5,6 +5,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 
+
 public class ImageFileHandler {
     public static BufferedImage load(String filepath) throws IOException {
         File file = new File(filepath);
@@ -25,9 +26,13 @@ public class ImageFileHandler {
             throw new IOException("Cannot save a null image.");
         }
 
-        String userHome = System.getProperty("user.home");
-        File desktopDir = new File(userHome, "Desktop");
+        File desktopDir = new File(System.getProperty("user.home"), "Desktop");
         File outputFile = new File(desktopDir, filepath);
+        File parentDir = outputFile.getParentFile();
+
+        if (parentDir == null || !parentDir.isDirectory()) {
+            throw new IOException("Destination directory does not exist: " + outputFile.getAbsolutePath());
+        }
 
         if (!ImageIO.write(image, "png", outputFile)) {
             throw new IOException("Failed to write image to: " + outputFile.getAbsolutePath());
