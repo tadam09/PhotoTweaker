@@ -18,7 +18,8 @@ A Java command-line tool for cropping and resizing images. I'm building this to 
 - [x] Load and save `PNG` images
 - [x] Handle missing directories and invalid inputs
 - [x] Unit tests for file handling
-- [ ] Image cropping and tests
+- [x] Image cropping and tests
+- [ ] Set up `Main` load, crop, and save workflow
 - [ ] Support for other formats (`JPG`, `BMP`, etc.)
 - [ ] Image resizing
 - [ ] Command-line interface (CLI) prompts
