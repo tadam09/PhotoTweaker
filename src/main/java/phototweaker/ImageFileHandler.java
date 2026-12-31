@@ -1,6 +1,8 @@
 package phototweaker;
 
 import java.io.File;
+import java.nio.file.Path;
+import java.nio.file.Files;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -21,21 +23,23 @@ public class ImageFileHandler {
         return image;
     }
 
-    public static void save(BufferedImage image, String filepath) throws IOException {
+    public static void save(BufferedImage image, Path outputPath) throws IOException {
         if (image == null) {
             throw new IOException("Cannot save a null image.");
         }
 
-        File desktopDir = new File(System.getProperty("user.home"), "Desktop");
-        File outputFile = new File(desktopDir, filepath);
-        File parentDir = outputFile.getParentFile();
-
-        if (parentDir == null || !parentDir.isDirectory()) {
-            throw new IOException("Destination directory does not exist: " + outputFile.getAbsolutePath());
+        if (outputPath == null) {
+            throw new IOException("Need a given output path");
         }
 
-        if (!ImageIO.write(image, "png", outputFile)) {
-            throw new IOException("Failed to write image to: " + outputFile.getAbsolutePath());
+        Path parentDir = outputPath.getParent();
+
+        if (parentDir != null) {
+            Files.createDirectories(parentDir);
+        }
+
+        if (!ImageIO.write(image, "png", outputPath.toFile())) {
+            throw new IOException("Failed to write image to: " + outputPath.toAbsolutePath());
         }
     }
 }
