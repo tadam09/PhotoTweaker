@@ -3,7 +3,7 @@
 A Java command-line tool for cropping and resizing images. I'm building this to practice writing clean, testable Java code and to grow my portfolio as a software engineering student.
 
 ## Current Status
-**Work in progress** — Right now, the program loads, saves, and crops `PNG` files with unit tests. Next up is finishing main so the program works using CLI and adding support for other image formats before moving on to resizing.
+**Work in progress** — Right now, the program loads, saves, and crops `PNG` files with unit tests built for helper methods. Next is adding support for other image formats before moving on to resizing.
 
 ## What It Does So Far
 * **File Handling:** Loads and saves `PNG` images using Java's built-in `ImageIO` and `BufferedImage` classes, and catches errors like missing folders or bad file paths.
@@ -20,8 +20,8 @@ A Java command-line tool for cropping and resizing images. I'm building this to 
 - [x] Handle missing directories and invalid inputs
 - [x] Unit tests for file handling
 - [x] Image cropping and unit tests
-- [ ] Set up `Main` load, crop, and save workflow using command-line arguments
-- [ ]Interactive command-line interface prompts
+- [x] Set up `Main` load, crop, and save workflow using command-line arguments
+- [x] Interactive command-line interface prompts
 - [ ] Support other formats (`JPG`, `BMP`, etc.)
 - [ ] Image resizing
 
@@ -33,3 +33,14 @@ git clone https://github.com/tadam09/PhotoTweaker.git
 cd PhotoTweaker
 ./mvnw test
 ```
+
+## Usage
+Compile the project and run `Main` with your input and output file paths:
+
+```bash
+./mvnw compile
+java -cp target/classes phototweaker.Main <input_path> <output_path>
+```
+
+You will then be prompted to enter the crop coordinates (`x`, `y`) and dimensions (`width`, `height`).
+
