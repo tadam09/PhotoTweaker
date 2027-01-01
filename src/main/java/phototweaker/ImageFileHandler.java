@@ -9,16 +9,20 @@ import java.awt.image.BufferedImage;
 
 
 public class ImageFileHandler {
-    public static BufferedImage load(String filepath) throws IOException {
-        File file = new File(filepath);
-
-        if (!file.isFile()) {
-            throw new IOException("Image file not found: " + filepath);
+    public static BufferedImage load(Path inputPath) throws IOException {
+        if (inputPath == null) {
+            throw new IOException("Cannot load from a null input path.");
         }
 
-        BufferedImage image = ImageIO.read(file);
+        File inputFile = inputPath.toFile();
+
+        if (!inputFile.isFile()) {
+            throw new IOException("Image file not found: " + inputPath.toAbsolutePath());
+        }
+
+        BufferedImage image = ImageIO.read(inputFile);
         if (image == null) {
-            throw new IOException("Unsupported or corrupted image format: " + filepath);
+            throw new IOException("Unsupported or corrupted image format: " + inputPath.toAbsolutePath());
         }
         return image;
     }
@@ -29,7 +33,7 @@ public class ImageFileHandler {
         }
 
         if (outputPath == null) {
-            throw new IOException("Need a given output path");
+            throw new IOException("Cannot save to a null output path.");
         }
 
         Path parentDir = outputPath.getParent();
