@@ -88,6 +88,6 @@ class ImageCropperTest {
                 ImageCropper.crop(testImage, 10, 10, 100, 100)
         );
 
-        assertTrue(exception.getMessage().contains("Crop area exceeds image dimensions."));
+        assertTrue(exception.getMessage().contains("Crop area exceeds image boundaries."));
     }
 }
