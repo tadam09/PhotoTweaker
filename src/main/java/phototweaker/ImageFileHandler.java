@@ -26,7 +26,7 @@ public class ImageFileHandler {
         return image;
     }
 
-    public static void save(BufferedImage image, Path outputPath, String imageType) throws IOException {
+    public static void save(BufferedImage image, Path outputPath, String imageFormat) throws IOException {
         if (image == null) {
             throw new IOException("Cannot save a null image.");
         }
@@ -35,8 +35,8 @@ public class ImageFileHandler {
             throw new IOException("Cannot save to a null output path.");
         }
 
-        if (imageType == null || imageType.isBlank()) {
-            throw new IOException("Image type cannot be null or empty.");
+        if (imageFormat == null || imageFormat.isBlank()) {
+            throw new IOException("Cannot save with a null or empty format.");
         }
 
         Path parentDir = outputPath.getParent();
@@ -45,14 +45,14 @@ public class ImageFileHandler {
             Files.createDirectories(parentDir);
         }
 
-        if ((imageType.equalsIgnoreCase("jpg") || imageType.equalsIgnoreCase("jpeg") ||
-            imageType.equalsIgnoreCase("bmp")) && image.getColorModel().hasAlpha()) {
+        if ((imageFormat.equalsIgnoreCase("jpg") || imageFormat.equalsIgnoreCase("jpeg") ||
+            imageFormat.equalsIgnoreCase("bmp")) && image.getColorModel().hasAlpha()) {
             BufferedImage rgbImage = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
             rgbImage.getGraphics().drawImage(image, 0, 0, java.awt.Color.WHITE, null);
             image = rgbImage;
         }
 
-        if (!ImageIO.write(image, imageType, outputPath.toFile())) {
+        if (!ImageIO.write(image, imageFormat, outputPath.toFile())) {
             throw new IOException("Failed to write image to: " + outputPath.toAbsolutePath());
         }
     }
