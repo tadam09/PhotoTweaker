@@ -102,8 +102,9 @@ class ImageFileHandlerTest {
         @Test
         void save_validImageAndExistingDirectory_writesPngFile() throws IOException {
             Path outputPath = tempDir.resolve("output.png");
+            String formatType = "png";
 
-            ImageFileHandler.save(testImage, outputPath);
+            ImageFileHandler.save(testImage, outputPath, formatType);
 
             assertTrue(Files.exists(outputPath), "File does not exist.");
             assertTrue(Files.size(outputPath) > 0, "File should be larger than 0 bytes");
@@ -112,8 +113,9 @@ class ImageFileHandlerTest {
         @Test
         void save_missingDirectories_createsDirectoriesAndSavesFile() throws IOException {
             Path outputPath = tempDir.resolve("folder/subFolder/output.png");
+            String formatType = "png";
 
-            ImageFileHandler.save(testImage, outputPath);
+            ImageFileHandler.save(testImage, outputPath, formatType);
 
             assertTrue(Files.isDirectory(outputPath.getParent()), "Parent directories do not exist.");
             assertTrue(Files.exists(outputPath), "File does not exist.");
@@ -123,8 +125,9 @@ class ImageFileHandlerTest {
         void save_fileAlreadyExists_overwritesExistingFile() throws IOException {
             Path outputPath = tempDir.resolve("existing.png");
             Files.writeString(outputPath, "old dummy content");
+            String formatType = "png";
 
-            ImageFileHandler.save(testImage, outputPath);
+            ImageFileHandler.save(testImage, outputPath, formatType);
             BufferedImage result = ImageIO.read(outputPath.toFile());
 
             assertNotNull(result, "Image should not be null.");
@@ -137,7 +140,7 @@ class ImageFileHandlerTest {
             Path outputPath = tempDir.resolve("null.png");
 
             IOException exception = assertThrows(IOException.class, () -> {
-                ImageFileHandler.save(null, outputPath);
+                ImageFileHandler.save(null, outputPath, "png");
             });
 
             assertTrue(exception.getMessage().contains("Cannot save a null image."));
@@ -146,10 +149,32 @@ class ImageFileHandlerTest {
         @Test
         void save_nullOutputPath_throwsIOException() {
             IOException exception = assertThrows(IOException.class, () -> {
-                ImageFileHandler.save(testImage, null);
+                ImageFileHandler.save(testImage, null, "png");
             });
 
             assertTrue(exception.getMessage().contains("Cannot save to a null output path."));
+        }
+
+        @Test
+        void save_nullImageFormat_throwsIOException() {
+            Path outputPath = tempDir.resolve("format.png");
+
+            IOException exception = assertThrows(IOException.class, () -> {
+                ImageFileHandler.save(testImage, outputPath, null);
+            });
+
+            assertTrue(exception.getMessage().contains("Cannot save with a null or blank format."));
+        }
+
+        @Test
+        void save_blankImageFormat_throwsIOException() {
+            Path outputPath = tempDir.resolve("format.png");
+
+            IOException exception = assertThrows(IOException.class, () -> {
+                ImageFileHandler.save(testImage, outputPath, " ");
+            });
+
+            assertTrue(exception.getMessage().contains("Cannot save with a null or blank format."));
         }
     }
 }

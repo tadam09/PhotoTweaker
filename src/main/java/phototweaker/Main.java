@@ -19,6 +19,18 @@ public class Main {
         try (Scanner console = new Scanner(System.in)) {
             BufferedImage image = ImageFileHandler.load(inputPath);
 
+            System.out.print("What image format will you save in (e.g., png, jpg, bmp): ");
+            String imageFormat = console.nextLine().toLowerCase().replace(".", "").trim();
+
+            if (!imageFormat.isEmpty()) { //use isEmpty instead of isBlank because .replace and .trim remove whitespace
+                String fileName = outputPath.getFileName().toString();
+                int dotIndex = fileName.lastIndexOf('.');
+                if (dotIndex > 0) {
+                    fileName = fileName.substring(0, dotIndex);
+                }
+                outputPath = outputPath.resolveSibling(fileName + "." + imageFormat);
+            }
+
             System.out.print("X coordinate: ");
             int x = console.nextInt();
             System.out.print("Y coordinate: ");
@@ -30,7 +42,7 @@ public class Main {
 
 
             BufferedImage croppedImage = ImageCropper.crop(image, x, y, width, height);
-            ImageFileHandler.save(croppedImage, outputPath);
+            ImageFileHandler.save(croppedImage, outputPath, imageFormat);
             System.out.println("Image saved successfully to: " + outputPath.toAbsolutePath());
 
         } catch (IOException e) {
