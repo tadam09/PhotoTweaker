@@ -36,7 +36,7 @@ public class ImageFileHandler {
         }
 
         if (imageFormat == null || imageFormat.isBlank()) {
-            throw new IOException("Cannot save with a null or empty format.");
+            throw new IOException("Cannot save with a null or blank format.");
         }
 
         Path parentDir = outputPath.getParent();

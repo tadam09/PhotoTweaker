@@ -163,7 +163,18 @@ class ImageFileHandlerTest {
                 ImageFileHandler.save(testImage, outputPath, null);
             });
 
-            assertTrue(exception.getMessage().contains("Cannot save with a null or empty format."));
+            assertTrue(exception.getMessage().contains("Cannot save with a null or blank format."));
+        }
+
+        @Test
+        void save_blankImageFormat_throwsIOException() {
+            Path outputPath = tempDir.resolve("format.png");
+
+            IOException exception = assertThrows(IOException.class, () -> {
+                ImageFileHandler.save(testImage, outputPath, " ");
+            });
+
+            assertTrue(exception.getMessage().contains("Cannot save with a null or blank format."));
         }
     }
 }
